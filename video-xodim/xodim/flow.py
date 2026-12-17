@@ -17,7 +17,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import montaj
+from . import holat, montaj
 from . import sozlamalar as S
 from .ssenarist import Sahna
 
@@ -89,5 +89,9 @@ def montaj_qil(papka: Path, kliplar: list[Path]) -> Path:
                                             papka / f"bolak{i}.mp4", klip_ovozi=1.0))
     bolaklar.append(montaj.yakuniy_kadr(papka / "yakun.mp4"))
     tayyor = montaj.yigish(bolaklar, papka / "tayyor.mp4")
+    # epizod band qilinadi: keyingi flow-reja navbatdagi epizodni oladi
+    holat.saqlash({"seriya": r["seriya"], "epizod": r["epizod"], "nomi": r["nomi"], "caption": r["caption"],
+                   "sana": datetime.now(TZ).strftime("%Y-%m-%d"), "video_url": str(tayyor.resolve()),
+                   "holat": "tasdiq_kutilmoqda"})
     log.info("Tayyor: %s", tayyor)
     return tayyor
