@@ -11,9 +11,11 @@ Ssenariy banki ──► Claude (ssenarist) ──► Nano Banana (boshlang'ich 
                                          ──► Instagram Reels (belgilangan soatda)
 ```
 
-## Ssenariy hali tanlanmagan
+## Ssenariy: `posik-klub` tanlangan
 
-`.env` da `SERIYA=` bo'sh turibdi. Bo'sh turgan paytda xodim hech narsa joylamaydi. `ssenariylar.json` da 3 ta variant bor:
+15 epizod, kuniga 2 tadan — taxminan 8 kunga yetadi. Birinchi bo'lib 6-epizod (Tanishuv) chiqadi,
+keyin 1, 2, 3... Seriya tugasa, xodim Telegram'da ogohlantiradi va to'xtaydi — keyin `erkin` ga o'tish mumkin.
+`ssenariylar.json` dagi variantlar:
 
 | Seriya | Nima | AI bilan yasash |
 |---|---|---|
@@ -39,7 +41,7 @@ Natija `ish/<seriya>-<epizod>-<vaqt>/tayyor.mp4` da, yonida `ssenariy.json`.
    `instagram_business_basic` va `instagram_business_content_publish` ruxsatlari → uzoq muddatli token va IG user ID.
    Token ~60 kunda eskiradi, uni yangilab turish kerak.
 4. Railway: shu papkadan yangi servis (Dockerfile bor), `.env.example` dagi o'zgaruvchilarni kiriting.
-5. Ssenariy tanlangach: `SERIYA=posik-klub` (yoki boshqasi).
+5. `SERIYA=posik-klub` (standart). Boshqa seriyaga o'tish — faqat shu qiymatni o'zgartirish.
 
 Har kuni `JOYLASH_VAQTLARI` dan `TAYYORLASH_OLDIN_DAQIQA` oldin video yasaladi va Telegram'ga keladi.
 ✅ bossangiz — o'z vaqtida joylanadi. 6 soat ichida javob bo'lmasa, o'sha video o'tkazib yuboriladi.

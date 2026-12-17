@@ -20,8 +20,8 @@ def _bool(nom: str, standart: bool = False) -> bool:
 
 # --- Ssenariy ---
 # Qaysi seriya ishlaydi: ssenariylar.json dagi kalit (masalan "posik-klub", "30-kun", "erkin").
-# Bo'sh bo'lsa — xodim faqat "sinov" rejimida ishlaydi, Instagram'ga hech narsa joylamaydi.
-SERIYA = os.getenv("SERIYA", "").strip()
+# SERIYA="" qilinsa — xodim kutadi va Instagram'ga hech narsa joylamaydi.
+SERIYA = os.getenv("SERIYA", "posik-klub").strip()
 
 # --- Jadval (Toshkent vaqti) ---
 JOYLASH_VAQTLARI = [t.strip() for t in os.getenv("JOYLASH_VAQTLARI", "12:30,20:00").split(",") if t.strip()]
