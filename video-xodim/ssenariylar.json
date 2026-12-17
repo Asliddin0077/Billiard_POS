@@ -1,0 +1,59 @@
+{
+  "_izoh": "Ssenariy banki. Faol seriyani .env dagi SERIYA= bilan tanlaysiz. Hali tanlanmagan — xodim faqat 'sinov' rejimida ishlaydi.",
+  "posik-klub": {
+    "nomi": "Posik va klub — 15 epizod",
+    "manba": "Claude hujjati: 'Posik va klub — suratga olish ssenariysi'",
+    "format": "15–20 s. Hook (0–2 s) → muammo → Posik yechadi → '3 kun tekin'. Faqat Posik, odam kerak emas — AI bilan to'liq yasaladi.",
+    "epizodlar": [
+      {"n": 1, "nomi": "Unutilgan soat", "hook": "Kassiringiz stolni yozishni \"unutdimi\"?", "posik": "Men hech narsani unutmayman! Stol 2 soat 14 daqiqa o'ynadi.", "mavzu": "stol vaqti avtomatik yoziladi"},
+      {"n": 2, "nomi": "Oy oxiri", "hook": "POV: oy oxiri, siz va daftar", "posik": "Shuncha ovoragarchilik? Hamma hisob bitta ekranda!", "mavzu": "statistika va hisobot"},
+      {"n": 3, "nomi": "Daftar vs Posik", "hook": "3 ta stolni yopish: daftarda vs Posikda", "posik": "Kimdir hali sanayapti... men allaqachon chek chiqardim.", "mavzu": "tez chek, bar bitta chekda"},
+      {"n": 4, "nomi": "Keyin beraman", "hook": "\"Aka, keyin beraman\" — va pul qaytmadi", "posik": "Qarz daftariga yozib qo'ydim! Kim, qancha — hammasi esimda.", "mavzu": "qarz daftari"},
+      {"n": 5, "nomi": "Klub qachon to'la?", "hook": "Klubingiz qaysi soatda eng ko'p pul ishlaydi?", "posik": "Bilmasangiz, men ko'rsataman!", "mavzu": "statistika: gavjum soatlar"},
+      {"n": 6, "nomi": "Tanishuv", "hook": "Bilyard stolida kim yashaydi?", "posik": "Salom! Men Posik — klubingiz yordamchisi!", "mavzu": "Posik bilan tanishuv"},
+      {"n": 7, "nomi": "Break", "hook": "Stol vaqtini kim sanaydi?", "posik": "Siz o'ynang, vaqtni men sanayman!", "mavzu": "vaqt hisobi"},
+      {"n": 8, "nomi": "Kola tugadi", "hook": "Kola tugadi — va hech kim bilmadi", "posik": "Sklad kamaysa, men darrov aytaman!", "mavzu": "sklad"},
+      {"n": 9, "nomi": "Qaysi stol bo'sh?", "hook": "\"Aka, stol bo'shmi?\" — kassir yugurib ketadi", "posik": "Qaysi stol bo'sh — bir qarashda ko'rinadi!", "mavzu": "stollar holati bitta ekranda"},
+      {"n": 10, "nomi": "Smena", "hook": "Smena almashdi — kassada kamomad?", "posik": "Kim qancha ishlagani — aniq hisob!", "mavzu": "smenalar"},
+      {"n": 11, "nomi": "Ertalabki hisobot", "hook": "Klubingizga bormasdan kechagi tushumni bilasizmi?", "posik": "Har kuni 9:00 da hisobotni Telegramga yuboraman!", "mavzu": "Telegram kunlik hisobot"},
+      {"n": 12, "nomi": "50 stol", "hook": "Bugun 50 ta stol yopildi!", "posik": "Tabriklayman! Zo'r kun bo'ldi!", "mavzu": "Posik tabriklari"},
+      {"n": 13, "nomi": "Pauza", "hook": "Mijoz telefonga chiqib ketdi — vaqt ketyapti", "posik": "Pauzani bosing — vaqt to'xtaydi!", "mavzu": "pauza tugmasi"},
+      {"n": 14, "nomi": "Kim ochdi?", "hook": "Bu stolni kim ochgan edi?", "posik": "Kim, qaysi stol, qachon — hammasi yozilgan!", "mavzu": "xodimlar nazorati"},
+      {"n": 15, "nomi": "Umumiy reklama", "hook": "Klubingizga yordamchi kerakmi?", "posik": "3 kun tekin sinab ko'ring — billiardpos.uz!", "mavzu": "umumiy taklif"}
+    ]
+  },
+  "30-kun": {
+    "nomi": "«30 kun» — Posik serial (15 qism)",
+    "manba": "Claude hujjati: '«30 kun» — Posik serial ssenariysi'",
+    "format": "45–60 s serial. Odam qahramonlar bor (Jasur, Malika, Bekzod, Rustam aka, Davron) — AI to'qima qahramonlar bilan yoki jonli syomka + Posik animatsiyasi. Har qism oxirida cliffhanger.",
+    "epizodlar": [
+      {"n": 1, "nomi": "30 kun", "hook": "30 kundan 30 qoldi", "mavzu": "Ijara qarzi, kassada 600 ming kam. Lunkadan binafsha nur."},
+      {"n": 2, "nomi": "Shubha", "hook": "30 kundan 29 qoldi", "mavzu": "Jasur Malikaga shubha qiladi, Davron klubni olmoqchi. 'Pul qayerga ketyapti? Posik biladi.'"},
+      {"n": 3, "nomi": "Posik keldi", "hook": "30 kundan 28 qoldi", "mavzu": "Jasur ilovani o'rnatadi, Posik stolga sakrab chiqadi."},
+      {"n": 4, "nomi": "Unutilgan soat", "hook": "30 kundan 26 qoldi", "mavzu": "Ilova 2 soat 14 daqiqa ko'rsatadi, daftarda 1 soat."},
+      {"n": 5, "nomi": "Keyin beraman", "hook": "30 kundan 24 qoldi", "mavzu": "Rustam akaning 840 ming qarzi qarz daftariga yoziladi."},
+      {"n": 6, "nomi": "Yo'qolgan kola", "hook": "30 kundan 21 qoldi", "mavzu": "Sklad: sotilgan 14, yo'qolgan 22."},
+      {"n": 7, "nomi": "Kechirim", "hook": "30 kundan 19 qoldi", "mavzu": "Smenalar Malikani oqlaydi."},
+      {"n": 8, "nomi": "Pauza", "hook": "30 kundan 17 qoldi", "mavzu": "Bekzod pauza bosib, pulni cho'ntakka soladi."},
+      {"n": 9, "nomi": "Tuzoq", "hook": "30 kundan 15 qoldi", "mavzu": "Xodimlar bo'limi Bekzodni fosh qiladi."},
+      {"n": 10, "nomi": "Davronning rejasi", "hook": "30 kundan 13 qoldi", "mavzu": "Raqib reja ochiladi. 'Endi bir so'm ham yo'qolmaydi.'"},
+      {"n": 11, "nomi": "Eng gavjum soat", "hook": "30 kundan 10 qoldi", "mavzu": "Statistika: kunduzi chegirma (aksiya soatlari)."},
+      {"n": 12, "nomi": "50 ta stol", "hook": "30 kundan 7 qoldi", "mavzu": "Posik 50 stol tabrigi, ertalab Telegram hisobot."},
+      {"n": 13, "nomi": "Chaqiruv", "hook": "30 kundan 4 qoldi", "mavzu": "Turnir chaqiruvi, Malika — sobiq chempion."},
+      {"n": 14, "nomi": "Final", "hook": "30 kundan 1 qoldi", "mavzu": "Turnir 2:2, shar lunka chetida to'xtaydi."},
+      {"n": 15, "nomi": "Har so'm hisobda", "hook": "30 kundan 0 qoldi", "mavzu": "G'alaba, ijara to'landi. Posik: '3 kun tekin — billiardpos.uz.'"}
+    ]
+  },
+  "erkin": {
+    "nomi": "Erkin rubrikalar (Claude har kuni yangi mavzu topadi)",
+    "manba": "Kontent zavod qoidalari: 80/20, rubrika → format → uslub",
+    "format": "15–20 s Reels. 10 videodan 8 tasi foydali/kulgili, 2 tasi to'g'ridan-to'g'ri taklif.",
+    "rubrikalar": [
+      "Posik maslahati — klub egasiga 1 ta foydali maslahat",
+      "Daftar vs Posik — oldin/keyin taqqoslash",
+      "Klub hayotidan kulgili holat — Posik yechadi",
+      "Bilyard qiziqarli fakti — Posik aytadi",
+      "Taklif — 3 kun tekin sinov"
+    ]
+  }
+}
