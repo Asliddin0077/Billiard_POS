@@ -3,6 +3,10 @@
   python -m xodim sinov --seriya posik-klub --epizod 1 --soxta   # API'siz, bepul sinov
   python -m xodim sinov --seriya posik-klub --epizod 1           # haqiqiy AI video, joylamaydi
   python -m xodim ishla                                           # jadval bo'yicha doimiy ish (Railway)
+
+Flow rejimi (bepul, Posik personaji bilan — yuzi va ovozi o'zgarmaydi):
+  python -m xodim flow-reja [--epizod 6]                          # Flow uchun 2 ta prompt
+  python -m xodim flow-montaj ish/<papka> klip1.mp4 klip2.mp4     # Flow kliplaridan tayyor video
 """
 import argparse
 import json
@@ -13,14 +17,14 @@ import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import holat, instagram, montaj, ovoz, telegram, video
+from . import flow, holat, instagram, montaj, ovoz, telegram, video
 from . import sozlamalar as S
 from .ssenarist import Ssenariy, yoz
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s: %(message)s")
 log = logging.getLogger("xodim")
 TZ = timezone(timedelta(hours=5))  # Toshkent
-BANK = json.loads((S.ILDIZ / "ssenariylar.json").read_text())
+BANK = json.loads((S.ILDIZ / "ssenariylar.json").read_text(encoding="utf-8"))
 
 
 def epizod_tanla(seriya: str, n: int | None = None) -> tuple[dict, str, str | None]:
@@ -56,7 +60,7 @@ def video_yasa(seriya: str, n: int | None = None, soxta: bool = False) -> tuple[
     papka.mkdir(parents=True)
     log.info("Epizod %s «%s»: ssenariy yozilmoqda", e["n"], e.get("nomi"))
     ss = soxta_ssenariy(e) if soxta else yoz(e, fmt, rubrika)
-    (papka / "ssenariy.json").write_text(ss.model_dump_json(indent=2))
+    (papka / "ssenariy.json").write_text(ss.model_dump_json(indent=2), encoding="utf-8")
     bolaklar = []
     for i, sahna in enumerate(ss.sahnalar, 1):
         log.info("Sahna %s/%s", i, len(ss.sahnalar))
@@ -145,8 +149,21 @@ def main() -> None:
     s.add_argument("--epizod", type=int)
     s.add_argument("--soxta", action="store_true", help="API'siz bepul sinov")
     sub.add_parser("ishla", help="Jadval bo'yicha doimiy ish")
+    f = sub.add_parser("flow-reja", help="Google Flow uchun 2 klipli prompt rejasi")
+    f.add_argument("--seriya", default=S.SERIYA or "posik-klub")
+    f.add_argument("--epizod", type=int)
+    m = sub.add_parser("flow-montaj", help="Flow'dan yuklangan kliplardan tayyor video")
+    m.add_argument("papka", type=Path)
+    m.add_argument("kliplar", nargs="+", type=Path)
     a = p.parse_args()
-    if a.buyruq == "sinov":
+    if a.buyruq == "flow-reja":
+        e, _, _ = epizod_tanla(a.seriya, a.epizod)
+        papka = flow.reja_yoz(e, a.seriya)
+        print(f"\nReja: {papka}\n")
+        print((papka / "flow-promptlar.txt").read_text(encoding="utf-8"))
+    elif a.buyruq == "flow-montaj":
+        print(f"\nVideo: {flow.montaj_qil(a.papka, a.kliplar)}")
+    elif a.buyruq == "sinov":
         _, ss, fayl = video_yasa(a.seriya, a.epizod, a.soxta)
         print(f"\nVideo: {fayl}\n\nCaption:\n{caption_yasa(ss)}")
     else:

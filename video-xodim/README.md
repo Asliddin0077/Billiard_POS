@@ -11,6 +11,24 @@ Ssenariy banki ──► Claude (ssenarist) ──► Nano Banana (boshlang'ich 
                                          ──► Instagram Reels (belgilangan soatda)
 ```
 
+## Google Flow rejimi (standart, bepul)
+
+Kliplar Google Flow'da yasaladi: Flow'da **Posik** personaji bir marta yaratilgan
+([loyiha](https://flow.google.com/project/562dec76-f2ba-4d31-9f9c-953f752ff2fe)), ko'rinishi va ovozi (Puck) saqlangan.
+Har klip shu personaj bilan yasalgani uchun yuzi ham, ovozi ham o'zgarmaydi. Veo/Gemini API kaliti kerak emas.
+
+- Bitta 8 s klip (Omni 1.2 Flash, 9:16, x1) = **24 kredit**. Kuniga **50 kredit** (19:50 da yangilanadi).
+- Shuning uchun **kuniga 1 video = 2 klip = 48 kredit**, montajdan keyin ~18 s.
+
+```bash
+python -m xodim flow-reja --epizod 6                               # 2 ta prompt: ish/<papka>/flow-promptlar.txt
+# promptlarni Flow loyihasidagi agent oynasiga bittadan yuboring, "Одобрить" bosing, 720p'da yuklab oling
+python -m xodim flow-montaj ish/<papka> klip1.mp4 klip2.mp4        # hook + subtitr + yakuniy kadr -> tayyor.mp4
+```
+
+Flow'ning API'si yo'q: kliplarni yasash noutbuk va Chrome ochiq turganda bo'ladi (qo'lda yoki Claude Chrome orqali).
+ffmpeg alohida o'rnatilmagan bo'lsa, `imageio-ffmpeg` paketidagi ffmpeg ishlatiladi.
+
 ## Ssenariy: `posik-klub` tanlangan
 
 15 epizod, kuniga 2 tadan — taxminan 8 kunga yetadi. Birinchi bo'lib 6-epizod (Tanishuv) chiqadi,

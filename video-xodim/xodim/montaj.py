@@ -2,7 +2,7 @@
 qo'shiladi, oxiriga "3 kun tekin — billiardpos.uz" yakuniy kadri ulanadi.
 
 Yozuvlar Instagram xavfsiz zonasida: tepadan 250 px va pastdan 400 px ichkarida."""
-import json
+import re
 import subprocess
 import textwrap
 from pathlib import Path
@@ -21,7 +21,8 @@ BINAFSHA = (155, 120, 215)
 
 
 def _shrift(o: int) -> ImageFont.FreeTypeFont:
-    for f in (S.ASSETS / "shrift.ttf", Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")):
+    for f in (S.ASSETS / "shrift.ttf", Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+              Path("C:/Windows/Fonts/arialbd.ttf")):
         if f.exists():
             return ImageFont.truetype(str(f), o)
     return ImageFont.load_default(o)
@@ -51,19 +52,26 @@ def ustki_qatlam(hook: str | None, matn: str, chiqish: Path) -> Path:
     return chiqish
 
 
+def _malumot(fayl: Path) -> str:
+    # ffprobe shart emas: `ffmpeg -i` stderr'ga davomiylik va oqimlarni yozadi
+    return subprocess.run([S.FFMPEG, "-hide_banner", "-i", str(fayl)], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace").stderr
+
+
 def _davom(fayl: Path) -> float:
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(fayl)],
-                       capture_output=True, text=True, check=True)
-    return float(json.loads(r.stdout)["format"]["duration"])
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", _malumot(fayl))
+    if not m:
+        raise RuntimeError(f"Davomiylik aniqlanmadi: {fayl}")
+    return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3])
 
 
 def _ovozi_bormi(fayl: Path) -> bool:
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
-                        "-of", "csv=p=0", str(fayl)], capture_output=True, text=True)
-    return bool(r.stdout.strip())
+    return "Audio:" in _malumot(fayl)
 
 
-def sahna_bolagi(klip: Path, sahna: Sahna, hook: str | None, ovoz: Path | None, chiqish: Path) -> Path:
+def sahna_bolagi(klip: Path, sahna: Sahna, hook: str | None, ovoz: Path | None, chiqish: Path,
+                 klip_ovozi: float = 0.35) -> Path:
+    """klip_ovozi: klipning o'z tovushi balandligi. Flow kliplarida Posik o'zi gapiradi — 1.0 qoldiriladi."""
     qatlam = ustki_qatlam(hook, sahna.ekran_matni, chiqish.with_suffix(".png"))
     d = float(sahna.davomiylik)
     if ovoz:
@@ -76,7 +84,7 @@ def sahna_bolagi(klip: Path, sahna: Sahna, hook: str | None, ovoz: Path | None, 
     else:
         fon_audio = "[0:a]"
     filtr = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v0];"
-             f"[v0][1:v]overlay=0:0[v];{fon_audio}volume=0.35,aresample=44100,"
+             f"[v0][1:v]overlay=0:0[v];{fon_audio}volume={klip_ovozi},aresample=44100,"
              f"aformat=channel_layouts=stereo[fa]")
     if ovoz:
         oi = len([k for k in kirish if k == "-i"])
@@ -85,7 +93,7 @@ def sahna_bolagi(klip: Path, sahna: Sahna, hook: str | None, ovoz: Path | None, 
                   f"[fa][va]amix=inputs=2:duration=first:normalize=0[a]")
     else:
         filtr += ";[fa]anull[a]"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *kirish, "-filter_complex", filtr,
+    subprocess.run([S.FFMPEG, "-y", "-loglevel", "error", *kirish, "-filter_complex", filtr,
                     "-map", "[v]", "-map", "[a]", "-t", f"{d:.2f}",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-ar", "44100", "-ac", "2", str(chiqish)], check=True)
@@ -106,7 +114,7 @@ def yakuniy_kadr(chiqish: Path, davomiylik: float = 2.5) -> Path:
     png = chiqish.with_suffix(".png")
     img.save(png)
     n = int(davomiylik * FPS)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(png),
+    subprocess.run([S.FFMPEG, "-y", "-loglevel", "error", "-loop", "1", "-i", str(png),
                     "-f", "lavfi", "-t", str(davomiylik), "-i", "anullsrc=r=44100:cl=stereo",
                     "-filter_complex", f"[0]scale=1620:-1,zoompan=z='min(zoom+0.0015,1.06)':d={n}:s={W}x{H}:fps={FPS},setsar=1[v]",
                     "-map", "[v]", "-map", "1:a", "-t", str(davomiylik),
@@ -117,17 +125,17 @@ def yakuniy_kadr(chiqish: Path, davomiylik: float = 2.5) -> Path:
 
 def yigish(bolaklar: list[Path], chiqish: Path) -> Path:
     royxat = chiqish.with_suffix(".txt")
-    royxat.write_text("".join(f"file '{b.resolve()}'\n" for b in bolaklar))
+    royxat.write_text("".join(f"file '{b.resolve().as_posix()}'\n" for b in bolaklar), encoding="utf-8")
     musiqa = S.ASSETS / "musiqa.mp3"
     if musiqa.exists():
         oraliq = chiqish.with_name("oraliq.mp4")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(royxat),
+        subprocess.run([S.FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(royxat),
                         "-c", "copy", str(oraliq)], check=True)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(oraliq), "-stream_loop", "-1", "-i", str(musiqa),
+        subprocess.run([S.FFMPEG, "-y", "-loglevel", "error", "-i", str(oraliq), "-stream_loop", "-1", "-i", str(musiqa),
                         "-filter_complex", "[1:a]volume=0.12[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]",
                         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-movflags", "+faststart",
                         str(chiqish)], check=True)
     else:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(royxat),
+        subprocess.run([S.FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(royxat),
                         "-c", "copy", "-movflags", "+faststart", str(chiqish)], check=True)
     return chiqish

@@ -2,3 +2,4 @@ ish/
 .env
 __pycache__/
 namuna-*.mp4
+.venv/

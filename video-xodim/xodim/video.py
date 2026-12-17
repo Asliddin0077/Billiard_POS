@@ -84,7 +84,7 @@ def soxta_klip(sahna: Sahna, chiqish: Path) -> Path:
     fon.save(kadr)
     n = sahna.davomiylik * 30
     subprocess.run([
-        "ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(kadr),
+        S.FFMPEG, "-y", "-loglevel", "error", "-loop", "1", "-i", str(kadr),
         "-f", "lavfi", "-i", f"anoisesrc=d={sahna.davomiylik}:c=brown:a=0.02",
         "-filter_complex", f"[0]scale=2160:-1,zoompan=z='min(zoom+0.0008,1.12)':d={n}:s={W}x{H}:fps=30[v]",
         "-map", "[v]", "-map", "1:a", "-t", str(sahna.davomiylik), "-c:v", "libx264", "-pix_fmt", "yuv420p",

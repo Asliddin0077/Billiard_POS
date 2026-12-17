@@ -26,7 +26,7 @@ def _sb() -> bool:
 
 
 def _lokal() -> list[dict]:
-    return json.loads(_JSON.read_text()) if _JSON.exists() else []
+    return json.loads(_JSON.read_text(encoding="utf-8")) if _JSON.exists() else []
 
 
 def yozuvlar(seriya: str) -> list[dict]:
@@ -65,5 +65,5 @@ def saqlash(yozuv: dict) -> dict:
         yozuv["id"] = len(hammasi) + 1
         yozuv["created_at"] = yozuv["updated_at"]
         hammasi.append(yozuv)
-    _JSON.write_text(json.dumps(hammasi, ensure_ascii=False, indent=2))
+    _JSON.write_text(json.dumps(hammasi, ensure_ascii=False, indent=2), encoding="utf-8")
     return yozuv

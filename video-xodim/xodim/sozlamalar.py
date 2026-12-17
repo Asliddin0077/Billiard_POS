@@ -23,6 +23,29 @@ def _bool(nom: str, standart: bool = False) -> bool:
 # SERIYA="" qilinsa — xodim kutadi va Instagram'ga hech narsa joylamaydi.
 SERIYA = os.getenv("SERIYA", "posik-klub").strip()
 
+# --- Video manbasi ---
+# "flow": kliplar Google Flow'da (bepul kunlik 50 kredit) Posik personaji bilan yasaladi — API kaliti kerak emas.
+#         Bitta 8 s klip = 24 kredit, shuning uchun bitta video = 2 klip (48 kredit).
+# "api":  Nano Banana + Veo API (GEMINI_API_KEY, pullik).
+VIDEO_MANBA = os.getenv("VIDEO_MANBA", "flow").strip().lower()
+
+
+def _ffmpeg() -> str:
+    """ffmpeg yo'li: FFMPEG o'zgaruvchisi, tizimdagi ffmpeg yoki pip'dagi imageio-ffmpeg."""
+    import shutil
+    if os.getenv("FFMPEG"):
+        return os.environ["FFMPEG"]
+    if shutil.which("ffmpeg"):
+        return "ffmpeg"
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        return "ffmpeg"
+
+
+FFMPEG = _ffmpeg()
+
 # --- Jadval (Toshkent vaqti) ---
 JOYLASH_VAQTLARI = [t.strip() for t in os.getenv("JOYLASH_VAQTLARI", "12:30,20:00").split(",") if t.strip()]
 TAYYORLASH_OLDIN_DAQIQA = int(os.getenv("TAYYORLASH_OLDIN_DAQIQA", "120"))  # joylashdan necha daqiqa oldin video yasaladi
